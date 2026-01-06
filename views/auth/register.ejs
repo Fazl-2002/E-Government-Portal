@@ -1,0 +1,210 @@
+<div class="row min-vh-80 align-items-center justify-content-center">
+    <div class="col-lg-10">
+        <div class="row glass-card" style="min-height: 700px;">
+            <!-- Left Side - Branding -->
+            <div class="col-md-6 d-none d-md-flex align-items-center justify-content-center text-white p-5" 
+                 style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px 0 0 20px;">
+                <div class="text-center">
+                    <i class="fas fa-user-plus fa-5x mb-4"></i>
+                    <h2 class="fw-bold mb-3">Join Us Today</h2>
+                    <p class="lead">Create your account to access government services</p>
+                    <div class="mt-5">
+                        <div class="d-flex align-items-center justify-content-center mb-3">
+                            <i class="fas fa-clock fa-2x me-3"></i>
+                            <span>24/7 Service Access</span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-center mb-3">
+                            <i class="fas fa-mobile-alt fa-2x me-3"></i>
+                            <span>Anywhere, Anytime</span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-center">
+                            <i class="fas fa-shield-alt fa-2x me-3"></i>
+                            <span>Secure & Private</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Registration Form -->
+            <div class="col-md-6 d-flex align-items-center justify-content-center p-5">
+                <div class="w-100">
+                    <div class="text-center mb-5">
+                        <h3 class="fw-bold text-white">Create Account</h3>
+                        <p class="text-white-50">Fill in your details to get started</p>
+                    </div>
+
+                    <% if (error) { %>
+                        <div class="alert alert-danger glass-card border-0" role="alert">
+                            <i class="fas fa-exclamation-triangle me-2"></i><%= error %>
+                        </div>
+                    <% } %>
+
+                    <form action="/register" method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-white">First Name</label>
+                                <input type="text" class="form-control glass-card text-white" 
+                                       placeholder="First name" name="firstName" required
+                                       style="background: transparent; border: 1px solid rgba(255,255,255,0.3);">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-white">Last Name</label>
+                                <input type="text" class="form-control glass-card text-white" 
+                                       placeholder="Last name" name="lastName" required
+                                       style="background: transparent; border: 1px solid rgba(255,255,255,0.3);">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-white">National ID</label>
+                            <input type="text" class="form-control glass-card text-white" 
+                                   placeholder="Your national ID" name="nationalId" required
+                                   style="background: transparent; border: 1px solid rgba(255,255,255,0.3);">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-white">Email Address</label>
+                            <input type="email" class="form-control glass-card text-white" 
+                                   placeholder="your@email.com" name="email" required
+                                   style="background: transparent; border: 1px solid rgba(255,255,255,0.3);">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-white">Password</label>
+                                <input type="password" class="form-control glass-card text-white" 
+                                       placeholder="••••••••" name="password" required
+                                       style="background: transparent; border: 1px solid rgba(255,255,255,0.3);">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-white">Confirm Password</label>
+                                <input type="password" class="form-control glass-card text-white" 
+                                       placeholder="••••••••" name="confirmPassword" required
+                                       style="background: transparent; border: 1px solid rgba(255,255,255,0.3);">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-white">Date of Birth</label>
+                                <input type="date" class="form-control glass-card text-white" 
+                                       name="dob"
+                                       style="background: transparent; border: 1px solid rgba(255,255,255,0.3);">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-white">Contact Number</label>
+                                <input type="tel" class="form-control glass-card text-white" 
+                                       placeholder="+93 796881016" name="contactNumber"
+                                       style="background: transparent; border: 1px solid rgba(255,255,255,0.3);">
+                            </div>
+                        </div>
+
+                        <!-- Role Selection Section -->
+                        <div class="mb-4">
+                            <label class="form-label text-white">Register As:</label>
+                            <div class="role-selection">
+                                <div class="row">
+                                    <div class="col-12 mb-3">
+                                        <div class="role-option glass-card p-3 text-center selected" 
+                                             style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.7); cursor: pointer;"
+                                             onclick="selectRole('citizen')">
+                                            <input type="radio" name="role" value="citizen" class="d-none" checked>
+                                            <i class="fas fa-user fa-2x mb-2 text-white"></i>
+                                            <h6 class="text-white mb-1">Citizen</h6>
+                                            <small class="text-white-50">Access government services</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <div class="role-option glass-card p-3 text-center" 
+                                             style="background: transparent; border: 1px solid rgba(255,255,255,0.3); cursor: pointer;"
+                                             onclick="selectRole('officer')">
+                                            <input type="radio" name="role" value="officer" class="d-none">
+                                            <i class="fas fa-user-tie fa-2x mb-2 text-white"></i>
+                                            <h6 class="text-white mb-1">Government Officer</h6>
+                                            <small class="text-white-50">Process applications</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="role-option glass-card p-3 text-center" 
+                                             style="background: transparent; border: 1px solid rgba(255,255,255,0.3); cursor: pointer;"
+                                             onclick="selectRole('admin')">
+                                            <input type="radio" name="role" value="admin" class="d-none">
+                                            <i class="fas fa-user-shield fa-2x mb-2 text-white"></i>
+                                            <h6 class="text-white mb-1">Administrator</h6>
+                                            <small class="text-white-50">Manage system users</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 mb-3" 
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                            <i class="fas fa-user-plus me-2"></i>Create Account
+                        </button>
+
+                        <div class="text-center">
+                            <p class="text-white-50 mb-0">
+                                Already have an account? 
+                                <a href="/login" class="text-white fw-bold">Sign in here</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.min-vh-80 {
+    min-height: 80vh;
+}
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+.form-control:focus {
+    background: transparent !important;
+    color: white !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.1) !important;
+}
+.role-option {
+    transition: all 0.3s ease;
+}
+.role-option:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+}
+.role-option.selected {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.7) !important;
+}
+</style>
+
+<script>
+function selectRole(role) {
+    // Remove selected class from all options
+    document.querySelectorAll('.role-option').forEach(option => {
+        option.classList.remove('selected');
+        option.style.background = 'transparent';
+        option.style.borderColor = 'rgba(255,255,255,0.3)';
+    });
+    
+    // Add selected class to clicked option
+    const selectedOption = document.querySelector(`.role-option input[value="${role}"]`).parentElement;
+    selectedOption.classList.add('selected');
+    selectedOption.style.background = 'rgba(255,255,255,0.15)';
+    selectedOption.style.borderColor = 'rgba(255,255,255,0.7)';
+    
+    // Set the radio button as checked
+    document.querySelectorAll('input[name="role"]').forEach(radio => {
+        radio.checked = radio.value === role;
+    });
+}
+
+// Initialize with citizen selected
+document.addEventListener('DOMContentLoaded', function() {
+    selectRole('citizen');
+});
+</script>

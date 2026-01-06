@@ -1,0 +1,140 @@
+<div class="row">
+    <div class="col-12">
+        <div class="glass-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-1 text-white"><i class="fas fa-file-alt me-2"></i>Request #<%= request.id %></h1>
+                    <p class="text-white-50 mb-0">Review application details and make a decision</p>
+                </div>
+                <span class="badge 
+                    <%= request.status === 'Approved' ? 'bg-success' : 
+                        request.status === 'Rejected' ? 'bg-danger' : 
+                        request.status === 'Under Review' ? 'bg-warning' : 'bg-primary' %>">
+                    <%= request.status %>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Application Details -->
+    <div class="col-lg-6 mb-4">
+        <div class="glass-card p-4 h-100">
+            <h4 class="text-white mb-4"><i class="fas fa-info-circle me-2"></i>Application Details</h4>
+            
+            <div class="mb-3">
+                <label class="text-white-50 small">Service</label>
+                <p class="text-white h6"><%= request.service_name %></p>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-white-50 small">Department</label>
+                <p class="text-white h6"><%= request.department_name %></p>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-white-50 small">Fee</label>
+                <p class="text-white h6">$<%= request.fee %></p>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-white-50 small">Submitted On</label>
+                <p class="text-white h6"><%= new Date(request.submitted_at).toLocaleString() %></p>
+            </div>
+
+            <% if (request.reviewed_at) { %>
+            <div class="mb-3">
+                <label class="text-white-50 small">Reviewed On</label>
+                <p class="text-white h6"><%= new Date(request.reviewed_at).toLocaleString() %></p>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-white-50 small">Reviewed By</label>
+                <p class="text-white h6"><%= request.reviewer_first_name %> <%= request.reviewer_last_name %></p>
+            </div>
+            <% } %>
+        </div>
+    </div>
+
+    <!-- Citizen Information -->
+    <div class="col-lg-6 mb-4">
+        <div class="glass-card p-4 h-100">
+            <h4 class="text-white mb-4"><i class="fas fa-user me-2"></i>Citizen Information</h4>
+            
+            <div class="mb-3">
+                <label class="text-white-50 small">Full Name</label>
+                <p class="text-white h6"><%= request.first_name %> <%= request.last_name %></p>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-white-50 small">National ID</label>
+                <p class="text-white h6"><%= request.national_id %></p>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-white-50 small">Contact Number</label>
+                <p class="text-white h6"><%= request.contact_number || 'Not provided' %></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Decision Section -->
+<% if (request.status === 'Submitted' || request.status === 'Under Review') { %>
+<div class="row">
+    <div class="col-12">
+        <div class="glass-card p-4">
+            <h4 class="text-white mb-4"><i class="fas fa-gavel me-2"></i>Make Decision</h4>
+            
+            <form action="/officer/request/<%= request.id %>/decision" method="POST">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label text-white">Decision</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="decision" value="Approved" id="approved" required>
+                            <label class="btn btn-outline-success" for="approved">
+                                <i class="fas fa-check me-2"></i>Approve
+                            </label>
+
+                            <input type="radio" class="btn-check" name="decision" value="Rejected" id="rejected" required>
+                            <label class="btn btn-outline-danger" for="rejected">
+                                <i class="fas fa-times me-2"></i>Reject
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-white">Notes (Optional)</label>
+                    <textarea class="form-control glass-card text-white" name="notes" rows="4" 
+                              placeholder="Add any notes for the citizen here..."
+                              style="background: transparent; border: 1px solid rgba(255,255,255,0.3);"></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end">
+                    <a href="/officer/dashboard" class="btn btn-glass me-2">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                    </a>
+                    <button type="submit" class="btn btn-primary px-4"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                        <i class="fas fa-paper-plane me-2"></i>Submit Decision
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<% } %>
+
+<!-- Review Notes -->
+<% if (request.notes) { %>
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="glass-card p-4">
+            <h4 class="text-white mb-3"><i class="fas fa-sticky-note me-2"></i>Review Notes</h4>
+            <p class="text-white"><%= request.notes %></p>
+        </div>
+    </div>
+</div>
+<% } %>

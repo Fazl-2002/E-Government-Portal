@@ -1,0 +1,73 @@
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="glass-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-1 text-white"><i class="fas fa-paper-plane me-2"></i>Apply for <%= service.name %></h1>
+                    <p class="text-white-50 mb-0"><%= service.description %></p>
+                </div>
+                <span class="badge bg-light text-dark">$<%= service.fee %></span>
+            </div>
+        </div>
+
+        <div class="glass-card p-4 mb-4">
+            <h4 class="text-white mb-3"><i class="fas fa-list-check me-2"></i>Required Documents</h4>
+            <div class="row">
+                <% service.required_documents.forEach((doc, index) => { %>
+                <div class="col-md-6 mb-2">
+                    <div class="d-flex align-items-center text-white">
+                        <i class="fas fa-file-alt me-3 text-primary"></i>
+                        <span><%= doc %></span>
+                    </div>
+                </div>
+                <% }) %>
+            </div>
+        </div>
+
+        <div class="glass-card p-4">
+            <h4 class="text-white mb-4"><i class="fas fa-upload me-2"></i>Submit Application</h4>
+            
+            <form action="/citizen/apply/<%= service.id %>" method="POST" enctype="multipart/form-data">
+                <!-- Document Upload Section -->
+                <div class="mb-4">
+                    <label class="form-label text-white">Upload Required Documents</label>
+                    <div class="border-dashed p-4 text-center glass-card" 
+                         style="border: 2px dashed rgba(255,255,255,0.3); border-radius: 15px;">
+                        <i class="fas fa-cloud-upload-alt fa-3x text-white-50 mb-3"></i>
+                        <h5 class="text-white">Drag & Drop Files Here</h5>
+                        <p class="text-white-50 mb-3">or click to browse</p>
+                        <input type="file" class="form-control glass-card d-none" multiple>
+                        <button type="button" class="btn btn-glass" onclick="document.querySelector('input[type=file]').click()">
+                            <i class="fas fa-folder-open me-2"></i>Choose Files
+                        </button>
+                    </div>
+                    <div class="mt-2">
+                        <small class="text-white-50">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Supported formats: PDF, JPG, PNG (Max: 10MB per file)
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="mb-4">
+                    <label class="form-label text-white">Additional Notes (Optional)</label>
+                    <textarea class="form-control glass-card text-white" rows="4" 
+                              placeholder="Add any additional information about your application..."
+                              style="background: transparent; border: 1px solid rgba(255,255,255,0.3);"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="/citizen/dashboard" class="btn btn-glass me-md-2">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                    </a>
+                    <button type="submit" class="btn btn-primary px-4"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                        <i class="fas fa-paper-plane me-2"></i>Submit Application
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <style>table { width: 100%; border-collapse: collapse; } th, td { border: 1px solid #ddd; padding: 8px; text-align: left; } th { background-color: #f2f2f2; }</style>
+</head>
+<body>
+    <header>
+        <h1>Manage Services</h1>
+        <nav><a href="/admin/dashboard">← Back to Dashboard</a> | <a href="/logout">Logout</a></nav>
+    </header>
+    <hr>
+    <h2>Add New Service</h2>
+    <form action="/admin/services" method="POST">
+        <input type="text" name="name" placeholder="Service Name" required><br>
+        <textarea name="description" placeholder="Service Description"></textarea><br>
+        <textarea name="required_documents" placeholderRequired Documents (comma-separated, e.g.: ID Copy, Proof of Address)"></textarea><br>
+        <select name="department_id" required>
+            <option value="">Select Department</option>
+            <% departments.forEach(dept => { %>
+                <option value="<%= dept.id %>"><%= dept.name %></option>
+            <% }) %>
+        </select><br>
+        <input type="number" name="fee" step="0.01" placeholder="Fee (0.00)" required><br>
+        <button type="submit">Add Service</button>
+    </form>
+    <hr>
+    <h2>Existing Services</h2>
+    <table>
+        <tr><th>ID</th><th>Name</th><th>Department</th><th>Fee</th><th>Required Documents</th></tr>
+        <% services.forEach(service => { %>
+            <tr>
+                <td><%= service.id %></td>
+                <td><%= service.name %></td>
+                <td><%= service.department_name %></td>
+                <td>$<%= service.fee %></td>
+                <td><%= service.required_documents.join(', ') %></td>
+            </tr>
+        <% }) %>
+    </table>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <style>table { width: 100%; border-collapse: collapse; } th, td { border: 1px solid #ddd; padding: 8px; text-align: left; } th { background-color: #f2f2f2; }</style>
+</head>
+<body>
+    <header>
+        <h1>Manage Users</h1>
+        <nav><a href="/admin/dashboard">← Back to Dashboard</a> | <a href="/logout">Logout</a></nav>
+    </header>
+    <hr>
+    <h2>All System Users</h2>
+    <table>
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Type</th><th>Department</th><th>Registered</th></tr>
+        <% users.forEach(user => { %>
+            <tr>
+                <td><%= user.id %></td>
+                <td><%= user.first_name %> <%= user.last_name %></td>
+                <td><%= user.email %></td>
+                <td><%= user.user_type %></td>
+                <td><%= user.department_name || 'N/A' %></td>
+                <td><%= new Date(user.created_at).toLocaleDateString() %></td>
+            </tr>
+        <% }) %>
+    </table>
+</body>
+</html>

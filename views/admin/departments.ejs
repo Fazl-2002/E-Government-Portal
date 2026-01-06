@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <style>table { width: 100%; border-collapse: collapse; } th, td { border: 1px solid #ddd; padding: 8px; text-align: left; } th { background-color: #f2f2f2; }</style>
+</head>
+<body>
+    <header>
+        <h1>Manage Departments</h1>
+        <nav><a href="/admin/dashboard">← Back to Dashboard</a> | <a href="/logout">Logout</a></nav>
+    </header>
+    <hr>
+    <h2>Add New Department</h2>
+    <form action="/admin/departments" method="POST">
+        <input type="text" name="name" placeholder="Department Name" required>
+        <input type="text" name="description" placeholder="Description">
+        <button type="submit">Add Department</button>
+    </form>
+    <hr>
+    <h2>Existing Departments</h2>
+    <table>
+        <tr><th>ID</th><th>Name</th><th>Description</th></tr>
+        <% departments.forEach(dept => { %>
+            <tr><td><%= dept.id %></td><td><%= dept.name %></td><td><%= dept.description %></td></tr>
+        <% }) %>
+    </table>
+</body>
+</html>
